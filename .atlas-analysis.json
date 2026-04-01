@@ -1,0 +1,76 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Codex Plugin for Claude Code",
+  "projectDescription": "A Claude Code plugin that lets you run Codex code reviews and delegate coding tasks to Codex directly from your Claude Code workflow.",
+  "theme": "luma",
+  "primaryColor": "#040404",
+  "lightColor": "#0c86f5",
+  "darkColor": "#7cc4fc",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Commands",
+            "pages": [
+              "commands/review",
+              "commands/adversarial-review",
+              "commands/rescue",
+              "commands/status-result-cancel",
+              "commands/setup"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/codex-config",
+              "configuration/review-gate"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/typical-flows",
+              "guides/background-jobs",
+              "guides/resuming-sessions",
+              "guides/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Run Codex code reviews on uncommitted changes or against a base branch directly from Claude Code",
+    "Adversarial review mode that challenges design choices, assumptions, and tradeoffs",
+    "Delegate bug investigation and fix tasks to Codex via the rescue subagent",
+    "Background job management with status, result, and cancel commands",
+    "Optional stop-gate review that blocks Claude from stopping until Codex clears the output",
+    "Resume Codex sessions across Claude Code conversations using persistent thread tracking",
+    "Picks up existing Codex CLI authentication and configuration automatically"
+  ],
+  "publicApiSurface": [
+    "/codex:review [--wait|--background] [--base <ref>]",
+    "/codex:adversarial-review [--wait|--background] [--base <ref>] [focus text]",
+    "/codex:rescue [--background|--wait] [--resume|--fresh] [--model <model>] [--effort <level>] [task]",
+    "/codex:status [job-id] [--all]",
+    "/codex:result [job-id]",
+    "/codex:cancel [job-id]",
+    "/codex:setup [--enable-review-gate|--disable-review-gate]",
+    "codex-companion.mjs review",
+    "codex-companion.mjs adversarial-review",
+    "codex-companion.mjs task",
+    "codex-companion.mjs status",
+    "codex-companion.mjs result",
+    "codex-companion.mjs cancel",
+    "codex-companion.mjs setup"
+  ]
+}
